@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up</title>
+    <link rel="stylesheet" href="../index.css" />
+    <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.8/dist/htmx.min.js"></script>
+  </head>
+
+  <body>
+    <div class="login-card">
+      <h2>Create an Account</h2>
+
+      <form
+        id="signupForm"
+        hx-post="/signup"
+        hx-target="#signup-message"
+        hx-swap="innerHTML">
+        <div class="input-group">
+          <label for="fname">First Name</label>
+          <input type="text" id="firstName" name="firstName" required />
+        </div>
+
+        <div class="input-group">
+          <label for="lname">Last Name</label>
+          <input type="text" id="lastName" name="lastName" required />
+        </div>
+
+        <div class="input-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required />
+        </div>
+
+        <div class="input-group password-wrapper">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" required />
+        </div>
+
+        <div class="input-group password-wrapper">
+          <label for="confirmPassword">Confirm Password</label>
+          <input
+            type="password"
+            id="confirmPassword"
+            name="confirmPassword"
+            required />
+        </div>
+
+        <button type="submit">Sign Up</button>
+      </form>
+
+      <div class="message" id="signup-message"></div>
+    </div>
+
+    <script defer src="./index.js"></script>
+  </body>
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My App - Home</title>
+
+    <!-- htmx -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.8/dist/htmx.min.js"
+      defer></script>
+
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+
+      body {
+        min-height: 100vh;
+        background: radial-gradient(circle at top, #3a7bd5, #1b2735);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 1rem;
+      }
+
+      .container {
+        max-width: 900px;
+        width: 100%;
+        background: rgba(15, 23, 42, 0.9);
+        border-radius: 18px;
+        padding: 2rem;
+        color: #e5e7eb;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1.3fr);
+        gap: 2rem;
+      }
+
+      @media (max-width: 768px) {
+        .container {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .hero-title {
+        font-size: clamp(2rem, 3vw, 2.5rem);
+        font-weight: 700;
+        margin-bottom: 0.75rem;
+      }
+
+      .hero-subtitle {
+        color: #9ca3af;
+        margin-bottom: 1.5rem;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        background: rgba(59, 130, 246, 0.15);
+        border-radius: 999px;
+        padding: 0.3rem 0.9rem;
+        font-size: 0.8rem;
+        margin-bottom: 1rem;
+        color: #bfdbfe;
+      }
+
+      .pill-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: #22c55e;
+      }
+
+      .cta-row {
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        padding: 0.7rem 1.2rem;
+        border-radius: 999px;
+        border: none;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.95rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        text-decoration: none;
+      }
+
+      .btn-primary {
+        background: #3b82f6;
+        color: #eff6ff;
+      }
+
+      .btn-primary:hover {
+        background: #2563eb;
+      }
+
+      .btn-ghost {
+        background: transparent;
+        color: #e5e7eb;
+        border: 1px solid rgba(148, 163, 184, 0.5);
+      }
+
+      .btn-ghost:hover {
+        background: rgba(148, 163, 184, 0.1);
+      }
+
+      .sidebar-card {
+        background: rgba(15, 23, 42, 0.95);
+        border-radius: 16px;
+        padding: 1.25rem;
+        border: 1px solid rgba(148, 163, 184, 0.3);
+      }
+
+      .sidebar-title {
+        font-size: 1rem;
+        font-weight: 600;
+        margin-bottom: 0.75rem;
+      }
+
+      #user-info-card {
+        min-height: 80px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #9ca3af;
+        font-size: 0.9rem;
+      }
+
+      .user-row {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #3b82f6, #22c55e);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        color: white;
+      }
+
+      .user-name {
+        font-weight: 600;
+      }
+
+      .user-email {
+        font-size: 0.8rem;
+        color: #9ca3af;
+      }
+
+      .muted {
+        font-size: 0.8rem;
+        color: #9ca3af;
+      }
+    </style>
+  </head>
+
+  <body>
+    <main class="container">
+      <!-- Left side: hero text -->
+      <section>
+        <div class="pill">
+          <span class="pill-dot"></span>
+          <span>Simple demo app</span>
+        </div>
+
+        <h1 class="hero-title">Welcome to Your Dashboard</h1>
+        <p class="hero-subtitle">
+          This landing page adapts to who you are. If you're logged in, you'll
+          see your profile. Otherwise, we'll invite you to sign up or log in.
+        </p>
+
+        <div class="cta-row">
+          <a href="/signin" class="btn btn-primary">Log In</a>
+          <a href="/signup" class="btn btn-ghost">Create Account</a>
+          <button
+            hx-post="/logout"
+            hx-swap="none"
+            class="btn btn-ghost"
+            hx-on::after-request="document.getElementById('refresh-info-btn').click()">
+            Logout
+          </button>
+        </div>
+      </section>
+
+      <!-- Right side: user info powered by htmx -->
+      <aside class="sidebar-card">
+        <div class="sidebar-title">Your Status</div>
+
+        <!-- This will be replaced by the server response -->
+        <div
+          id="user-info-card"
+          hx-get="/api/user-info"
+          hx-trigger="load"
+          hx-swap="innerHTML">
+          Loading your info…
+        </div>
+
+        <button
+          class="btn btn-ghost"
+          style="margin-top: 0.75rem; width: 100%; justify-content: center"
+          hx-get="/api/user-info"
+          hx-target="#user-info-card"
+          hx-swap="innerHTML"
+          id="refresh-info-btn">
+          Refresh info
+        </button>
+      </aside>
+    </main>
+  </body>
+</html>

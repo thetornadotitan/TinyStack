@@ -1,0 +1,28 @@
+{
+  "name": "typeorm_playground",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "node --watch --loader ts-node/esm index.ts"
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "esbuild": "^0.25.12",
+    "express": "^5.1.0",
+    "get-tsconfig": "^4.13.0",
+    "reflect-metadata": "^0.2.2",
+    "resolve-pkg-maps": "^1.0.0",
+    "sqlite3": "^5.1.7",
+    "typeorm": "^0.3.27"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.5",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}
